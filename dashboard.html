@@ -1,64 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
 
-    <link rel="stylesheet" href="css/sidebar.css">
-
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Aplikasi 1 Pintu Desa Muning Baru</title>
 
-    <title>
-        Aplikasi 1 Pintu Desa Muning Baru
-    </title>
+    <!-- SIDEBAR -->
+    <link rel="stylesheet" href="css/sidebar.css">
 
-
-    <!-- =========================
-         MANIFEST PWA
-    ========================= -->
-
-    <link rel="manifest"
-          href="./manifest.json">
-
+    <!-- MANIFEST PWA -->
+    <link rel="manifest" href="./manifest.json">
 
     <!-- WARNA APLIKASI -->
+    <meta name="theme-color" content="#2563eb">
 
-    <meta name="theme-color"
-          content="#2563eb">
-
-
-    <!-- =========================
-         BOOTSTRAP ICONS
-    ========================= -->
-
+    <!-- BOOTSTRAP ICONS -->
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-
-    <!-- =========================
-         GOOGLE FONT
-    ========================= -->
-
+    <!-- GOOGLE FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+    rel="stylesheet">
 
-
-    <!-- =========================
-         CSS UTAMA
-    ========================= -->
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
-
 <body>
-
 
     <!-- =========================
          HEADER
@@ -66,51 +40,22 @@
 
     <header class="header">
 
-
-        <button
-            class="menu-btn">
-
-
-            <i
-                class="bi bi-list">
-
-
-            </i>
-
-
+        <button class="menu-btn">
+            <i class="bi bi-list"></i>
         </button>
 
+        <div class="title">
 
-        <div
-            class="title">
+            <h2>Aplikasi 1 Pintu</h2>
 
-
-            <h2>
-
-
-                Aplikasi 1 Pintu
-
-
-            </h2>
-
-
-            <p>
-
-
-                Desa Muning Baru
-
-
-            </p>
-
+            <p>Desa Muning Baru</p>
 
         </div>
-
 
         <img
             src="assets/logo/logo-desa.jpg"
             class="logo"
             alt="Logo Desa Muning Baru">
-
 
     </header>
 
@@ -119,10 +64,20 @@
          GRID MENU
     ========================= -->
 
-    <section
-        id="gridMenu"
-        class="grid-menu">
+    <section id="gridMenu" class="grid-menu"></section>
 
+
+    <!-- =========================
+         BANNER APLIKASI 1 PINTU
+    ========================= -->
+
+    <section class="banner-desa" id="bannerDesa">
+
+        <img
+            src="assets/banner/banner-aplikasi.png"
+            alt="Aplikasi 1 Pintu Desa Muning Baru"
+            onerror="console.error('Banner gagal dimuat:', this.src)"
+        >
 
     </section>
 
@@ -131,31 +86,93 @@
          JAVASCRIPT DATA
     ========================= -->
 
-    <script
-        src="js/data.js">
-
-
-    </script>
+    <script src="js/data.js"></script>
 
 
     <!-- =========================
          JAVASCRIPT MENU
     ========================= -->
 
-    <script
-        src="js/menu.js">
-
-
-    </script>
+    <script src="js/menu.js"></script>
 
 
     <!-- =========================
          JAVASCRIPT APLIKASI
     ========================= -->
 
-    <script
-        src="js/app.js">
+    <script src="js/app.js"></script>
 
+
+    <!-- =========================
+         POSISI BANNER OTOMATIS
+    ========================= -->
+
+    <script>
+
+    (function(){
+
+        const banner =
+            document.getElementById("bannerDesa");
+
+        const grid =
+            document.getElementById("gridMenu");
+
+        function aturPosisiBanner(){
+
+            const agenda =
+                document.querySelector(".agenda-home");
+
+            if(agenda){
+
+                agenda.insertAdjacentElement(
+                    "afterend",
+                    banner
+                );
+
+                return true;
+
+            }
+
+            if(grid){
+
+                grid.insertAdjacentElement(
+                    "beforebegin",
+                    banner
+                );
+
+            }
+
+            return false;
+
+        }
+
+        const berhasil =
+            aturPosisiBanner();
+
+        if(!berhasil){
+
+            const observer =
+                new MutationObserver(function(){
+
+                    if(aturPosisiBanner()){
+
+                        observer.disconnect();
+
+                    }
+
+                });
+
+            observer.observe(
+                document.body,
+                {
+                    childList:true,
+                    subtree:true
+                }
+            );
+
+        }
+
+    })();
 
     </script>
 
@@ -166,23 +183,14 @@
 
     <script>
 
-
         const userLogin =
-
-            sessionStorage.getItem(
-                "userLogin"
-            );
-
+            sessionStorage.getItem("userLogin");
 
         if (!userLogin) {
 
-
-            window.location.href =
-                "index.html";
-
+            window.location.href = "index.html";
 
         }
-
 
     </script>
 
@@ -193,97 +201,49 @@
 
     <script>
 
+        if ("serviceWorker" in navigator) {
 
-        if (
+            window.addEventListener("load", function () {
 
-            "serviceWorker"
+                navigator.serviceWorker.register(
+                    "./service-worker.js"
+                )
 
-            in
+                .then(function(registration) {
 
-            navigator
-
-        ) {
-
-
-            window.addEventListener(
-
-                "load",
-
-                function () {
-
-
-                    navigator.serviceWorker.register(
-
-                        "./service-worker.js"
-
-                    )
-
-
-                    .then(
-
-                        function (
-
-                            registration
-
-                        ) {
-
-
-                            console.log(
-
-                                "Service Worker aktif:",
-
-                                registration.scope
-
-                            );
-
-
-                        }
-
-                    )
-
-
-                    .catch(
-
-                        function (
-
-                            error
-
-                        ) {
-
-
-                            console.error(
-
-                                "Service Worker gagal:",
-
-                                error
-
-                            );
-
-
-                        }
-
+                    console.log(
+                        "Service Worker aktif:",
+                        registration.scope
                     );
 
+                })
 
-                }
+                .catch(function(error) {
 
-            );
+                    console.error(
+                        "Service Worker gagal:",
+                        error
+                    );
 
+                });
+
+            });
 
         }
 
-
     </script>
 
+
+    <!-- SIDEBAR -->
+
     <script src="js/sidebar.js"></script>
+
     <button id="sidebarToggle">
-    <i class="bi bi-list"></i>
-</button>
+        <i class="bi bi-list"></i>
+    </button>
 
-<div id="sidebarOverlay"></div>
-
+    <div id="sidebarOverlay"></div>
 
 </body>
-
 
 </html>

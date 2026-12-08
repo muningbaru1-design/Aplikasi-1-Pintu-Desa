@@ -2186,3 +2186,86 @@ color:#0F766E;
     }
 
 }
+
+/* =====================================================
+   FIX MENU HP - 3 KOLOM
+===================================================== */
+
+@media screen and (max-width: 767px) {
+
+    #gridMenu {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        padding: 10px !important;
+        margin: 0 !important;
+    }
+
+    #gridMenu .grid-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+
+        padding: 15px 5px !important;
+        min-height: 115px !important;
+
+        border-radius: 14px !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        text-align: center !important;
+    }
+
+    #gridMenu .grid-item i {
+        font-size: 27px !important;
+        margin-bottom: 8px !important;
+    }
+
+    #gridMenu .grid-item h6 {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+        word-break: normal !important;
+    }
+
+}
+
+/* =====================================
+   BANNER APLIKASI 1 PINTU
+===================================== */
+
+.banner-desa {
+    width: 100%;
+    margin: 20px 0 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.banner-desa img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Tampilan HP */
+
+@media (max-width: 768px) {
+
+    .banner-desa {
+        margin: 15px 0 20px;
+        border-radius: 12px;
+    }
+
+    .banner-desa img {
+        height: 125px;
+    }
+
+}

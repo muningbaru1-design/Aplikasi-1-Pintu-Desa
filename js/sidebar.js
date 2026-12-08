@@ -250,16 +250,34 @@ const SIDEBAR_DATA = [
         submenu: [
 
             {
-                nama: "Website Desa",
+                nama: "Website Desa 1",
+                icon: "bi-globe2",
+                link: "	https://6306072001.website.desa.id"
+            },
+
+            {
+                nama: "Website Desa 2",
                 icon: "bi-globe2",
                 link: "https://muningbaru1.blogspot.com/"
             },
 
             {
+                nama: "Tiktok",
+                icon: "bi-tiktok",
+                link: "https://www.tiktok.com/@bumdessms27?_r=1&_t=ZS-9BSixGay1nI"
+            },
+
+            {
                 nama: "Instagram Desa",
                 icon: "bi-instagram",
-                link: "#"
-            }
+                link: "https://www.instagram.com/p/C9JZTqBS63p/?igsh=MW12cTRlMzlwODdsOA=="
+            },
+
+             {
+                nama: "facebook Desa",
+                icon: "bi-facebook",
+                link: "https://www.facebook.com/Muningbarumb?mibextid=ZbWKwL"
+            },
 
         ]
     }

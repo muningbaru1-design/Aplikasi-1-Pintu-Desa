@@ -46,6 +46,73 @@
 
 </section>
 
+<!-- ==========================================
+     AGENDA & KALENDER DESA
+========================================== -->
+
+<section class="agenda-home">
+
+    <div class="agenda-home-icon">
+        <i class="bi bi-calendar3"></i>
+    </div>
+
+    <div class="agenda-home-content">
+
+        <h3>
+            Agenda & Kalender Desa
+        </h3>
+
+        <p>
+            Jadwal rapat, Musdes, Posyandu, dan kegiatan Desa
+        </p>
+
+        <div id="agendaTerdekat">
+            Memuat agenda...
+        </div>
+
+    </div>
+
+    <button
+        class="agenda-home-btn"
+        onclick="window.location.href='agenda.html'">
+
+        Lihat Agenda
+
+        <i class="bi bi-arrow-right"></i>
+
+    </button>
+
+</section>
+
+<!-- BANNER APLIKASI 1 PINTU -->
+
+<section
+    class="banner-desa"
+    style="
+        width:100%;
+        margin:20px 0 25px;
+        overflow:hidden;
+        border-radius:16px;
+        box-shadow:0 5px 18px rgba(0,0,0,0.10);
+        background:#ffffff;
+    "
+>
+
+    <img
+        src="../assets/banner/banner-aplikasi.png"
+        alt="Aplikasi 1 Pintu Desa Muning Baru"
+        style="
+            display:block;
+            width:100%;
+            height:210px;
+            object-fit:cover;
+            object-position:center;
+        "
+    >
+
+</section>
+
+
 <!-- Buku -->
 <section id="gridMenu" class="rak-buku"></section>
 
@@ -137,7 +204,141 @@ function toggleSidebar(){
 }
 
 </script>
+<script>
 
+const AGENDA_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbzHN1pIBCuDsy8Ic14fkNBQeau7R1EXaetZ45PKJTp-qqjawYLDJKJT6SvTknfWWEh0nA/exec";
+
+
+async function tampilkanAgendaTerdekat(){
+
+    const el =
+        document.getElementById(
+            "agendaTerdekat"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                AGENDA_SCRIPT_URL +
+                "?action=get"
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if(
+            !result.success ||
+            !result.data ||
+            result.data.length === 0
+        ){
+
+            el.textContent =
+                "Belum ada agenda mendatang.";
+
+            return;
+
+        }
+
+
+        const sekarang =
+            new Date();
+
+
+        const agendaMendatang =
+            result.data
+
+            .filter(function(item){
+
+                if(!item.tanggal)
+                    return false;
+
+                const tanggal =
+                    new Date(
+                        item.tanggal +
+                        "T" +
+                        (item.jam || "00:00")
+                    );
+
+                return tanggal >= sekarang;
+
+            })
+
+            .sort(function(a,b){
+
+                const tglA =
+                    new Date(
+                        a.tanggal +
+                        "T" +
+                        (a.jam || "00:00")
+                    );
+
+                const tglB =
+                    new Date(
+                        b.tanggal +
+                        "T" +
+                        (b.jam || "00:00")
+                    );
+
+                return tglA - tglB;
+
+            });
+
+
+        if(
+            agendaMendatang.length === 0
+        ){
+
+            el.textContent =
+                "Tidak ada agenda mendatang.";
+
+            return;
+
+        }
+
+
+        const agenda =
+            agendaMendatang[0];
+
+
+        el.innerHTML = `
+
+            <i class="bi bi-calendar-event"></i>
+
+            ${agenda.judul}
+
+            • ${agenda.tanggal}
+
+            ${agenda.jam
+                ? " • " + agenda.jam
+                : ""
+            }
+
+        `;
+
+
+    } catch(error){
+
+        console.error(
+            "Gagal mengambil agenda:",
+            error
+        );
+
+        el.textContent =
+            "Agenda belum dapat dimuat.";
+
+    }
+
+}
+
+
+tampilkanAgendaTerdekat();
+
+</script>
 
 </body>
 

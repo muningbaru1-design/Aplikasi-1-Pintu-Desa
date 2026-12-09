@@ -2257,15 +2257,15 @@ color:#0F766E;
 
 /* Tampilan HP */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .banner-desa {
-        margin: 15px 0 15px;
+        margin: 25px 0 20px;
         border-radius: 12px;
     }
 
     .banner-desa img {
-        height: 100px;
+        height: 125px;
     }
 
 }

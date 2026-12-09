@@ -2257,7 +2257,7 @@ color:#0F766E;
 
 /* Tampilan HP */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
 
     .banner-desa {
         margin: 15px 0 15px;
@@ -2265,7 +2265,7 @@ color:#0F766E;
     }
 
     .banner-desa img {
-        height: 125px;
+        height: 100px;
     }
 
 }
